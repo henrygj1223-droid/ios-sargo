@@ -614,3 +614,12 @@ What it took today (in order): 0058 HID services (Apple IOHIDFamily-1915 user cl
      cpu_init, before arm_vm_init.
   5. panic hook at top of panic_trap_to_debugger: va_copy + _doprnt(fmt, &copy, sweet_early_putc, 16).
   Verify with tools/xnu-cc.py (compile+symbols) and patch-order simulation before the single CI run.
+
+## Side project (not sweet/sargo): iOS 16 on iPhone 6s — 2026-12-05
+
+Paper feasibility check only; no device work yet. Findings, verdict and the
+next (no-write, tethered) test-boot step are in
+`docs/IPHONE6S_IOS16_FEASIBILITY.md`. Observed: the iPad 5 iPadOS 16.7.16
+kernel lacks the 6s display/PMU/audio/cellular drivers; the iPhone 8 iOS 16.7.16
+kernel has ApplePinotLCD + AppleChestnutDisplayPMU matching the 6s device tree.
+User's 6s is on iOS 15.8.8; foundry (S8000/S8003) still unknown.

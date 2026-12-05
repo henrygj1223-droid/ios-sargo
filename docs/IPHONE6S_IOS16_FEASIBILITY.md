@@ -80,6 +80,23 @@ Biggest unknown: whether XNU 16 runs acceptably without a D2255 PMU driver,
 or whether the iOS 15 AppleD2255PMU (subclass of AppleDialogPMU, present in
 both versions) can be carried across versions.
 
+## Device tree for the test boot (done)
+
+The iPad 5 device tree changed very little from iPadOS 15.7 to 16.7.16
+(13 additions). `tools/mkadt-6s-ios16.py` applies the same additions to the
+6s iOS 15.8.8 tree, with the exact byte values Apple ships in the iPhone 8
+and iPad 5 iOS 16 trees: `/target-sub-type` (N71AP / N71mAP),
+`/chosen/boot-type` (12-byte 'local'), `/chosen/unique-device-id` (16 zero
+bytes), `/product/has-applelpm` and `has-boot-chime` (u32 0),
+`usb-device/ncm-interrupt-ep-disabled` (u32 1), `compatible =
+'apcie-bridge'` on pci-bridge0/1/2, `built-in` on the Wi-Fi and baseband
+bridges (iPhone 8 does both) and `built-in` + `crash-terminate-self-only` on
+`wlan`. Left out: `/country-of-origin` (syscfg placeholder unknown to a 15.x
+iBoot) and the iPad-only `/product/multiuser-sessions`. Verified: unmodified
+parse+serialize is byte-identical; the diff of the result against the input
+is exactly those properties. Input must be the decompressed tree (the repo's
+`adt.py load` shells out to an `lzfse` binary for IM4P input).
+
 ## Suggested next step (no writes to the phone)
 
 Tethered test boot, like `fastboot boot` on sargo: checkm8 pwned DFU →
